@@ -1,0 +1,27 @@
+data:
+  batch_size: 32
+  num_workers: 4
+  img_size: 480
+
+training:
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  early_stopping_patience: 10
+
+loss:
+  name: "cross_entropy"
+  class_weights: null  # 可以设置类别权重处理不平衡
+
+optimizer:
+  name: "adam"
+  betas: [0.9, 0.999]
+
+augmentation:
+  enabled: true
+  rotation: 15
+  flip_h: 0.5
+  flip_v: 0.5
+  brightness: 0.2
+  contrast: 0.2
